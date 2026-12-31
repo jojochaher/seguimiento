@@ -132,6 +132,21 @@
     if (r.status === 404) return null; if (!r.ok) throw new Error('GitHub ' + r.status);
     return r.json();
   }
+  /* archivo binario del repo privado (fotos de Estilo → Explorar): se baja una vez y queda en la cache 'est-img' */
+  const blobMem = {};
+  function syncBlobUrl(name) {
+    if (blobMem[name]) return blobMem[name];
+    return blobMem[name] = (async () => {
+      const key = './_est/' + name; let cache = null; try { cache = await caches.open('est-img'); } catch (e) {}
+      const hit = cache && await cache.match(key).catch(() => null); if (hit) return URL.createObjectURL(await hit.blob());
+      const c = syncCfg(); if (!c || !c.token || !c.repo) throw new Error('Sin configurar');
+      const r = await fetch(`https://api.github.com/repos/${c.repo}/contents/${name}?ref=main`, { headers: { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github.raw' } });
+      if (!r.ok) throw new Error('GitHub ' + r.status);
+      const b = new Blob([await r.arrayBuffer()], { type: 'image/jpeg' });
+      if (cache) cache.put(key, new Response(b, { headers: { 'Content-Type': 'image/jpeg' } })).catch(() => {});
+      return URL.createObjectURL(b);
+    })().catch(e => { delete blobMem[name]; throw e; });
+  }
   async function syncWrite(name, obj, msg) {
     const c = syncCfg(); if (!c || !c.token || !c.repo) return { ok: false, msg: 'Sin configurar' };
     try {
@@ -146,5 +161,5 @@
   setInterval(() => syncPush(), 5 * 60000);
 
   const ready = (async () => { await seedIfEmpty(); await loadAssets(); })();
-  window.claude = { use: async (name) => { await ready; return name === 'db' ? db : name === 'assets' ? assets : null; }, local: true, exportAll, importAll, syncCfg, syncSave, syncPush, syncFetch, syncWrite };
+  window.claude = { use: async (name) => { await ready; return name === 'db' ? db : name === 'assets' ? assets : null; }, local: true, exportAll, importAll, syncCfg, syncSave, syncPush, syncFetch, syncWrite, syncBlobUrl };
 })();
