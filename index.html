@@ -596,6 +596,8 @@ body:not(.sec-conf) .panel.conf, body:not(.sec-comida) .panel.comida { display: 
 .est .k { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: block; margin-bottom: 4px; }
 .est-pr { font-size: 1.1rem; line-height: 1.45; margin: 0; white-space: pre-wrap; }
 .est ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: .95rem; line-height: 1.4; }
+.est-dib summary { font-size: .82rem; color: var(--muted); cursor: pointer; padding: 4px 0; }
+.est-dib img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
 .est-paso { border-left: 4px solid var(--ink); padding: 8px 10px; background: var(--bg); border-radius: 0 8px 8px 0; font-size: .95rem; line-height: 1.4; white-space: pre-wrap; }
 .est-sug { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; font-size: .95rem; line-height: 1.4; border-top: 1px solid var(--line); padding-top: 8px; }
 .est-sug .v, .ref .v { display: flex; gap: 4px; }
@@ -3792,11 +3794,12 @@ function renderEstResumen() {
   estAreas().forEach(a => {
     const ca = (Array.isArray(c.areas) ? c.areas : []).find(x => x && x.id === a.id) || {};
     const ss = sugs.filter(s => (ids.includes(s.area) ? s.area : 'otro') === a.id);
-    const has = ca.paso || ca.definido || ca.datos || ca.evitar || ca.probar || ca.abierto || ss.length;
+    const has = ca.paso || ca.dibujo || ca.definido || ca.datos || ca.evitar || ca.probar || ca.abierto || ss.length;
     if (a.id === 'otro' && !has && !notas[a.id]) return;
     h += `<div class="box">
       <h2>${esc(a.nombre)}</h2>
       ${ca.paso ? `<div><span class="k">Próximo paso</span><div class="est-paso">${esc(ca.paso)}</div></div>` : ''}
+      ${typeof ca.dibujo === 'string' && ca.dibujo.startsWith('<svg') ? `<details class="est-dib" open><summary>Dibujo</summary><img alt="Dibujo de referencia: ${esc(a.nombre)}" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(ca.dibujo).replace(/'/g, '%27')}"></details>` : ''}
       ${blk('Definido', ca.definido)}${blk('Datos', ca.datos)}${blk('No va', ca.evitar)}${blk('Para probar', ca.probar)}${blk('Abierto', ca.abierto)}
       ${ss.length ? `<div><span class="k">Sugerencias de Claude</span>${ss.map(s => `<div class="est-sug"><span>${esc(s.texto)}</span><span class="v"><button type="button" data-sug="${esc(s.id)}" data-r="1" aria-pressed="${reac[s.id] === 1}" aria-label="Me sirve">👍</button><button type="button" data-sug="${esc(s.id)}" data-r="-1" aria-pressed="${reac[s.id] === -1}" aria-label="No me sirve">👎</button></span></div>`).join('')}</div>` : ''}
       <label>Mis notas<textarea data-nota="${esc(a.id)}" rows="2" placeholder="Lo que vayas pensando">${esc(notas[a.id] || '')}</textarea></label>
@@ -4238,7 +4241,7 @@ try { const et = localStorage.getItem('seg-esttab'); if (et && EST_TABS.includes
 
 
 /* actualización automática: si hay versión nueva, recarga en un momento seguro (sin escribir, sin descanso, sin cámara) */
-const APP_VERSION = '2026.11.27-2033';
+const APP_VERSION = '2026.12.31-1148';
 let updateTo = null;
 function safeToReload() { return !formBusy() && !estDirty() && !activeTimer && !otherDirty() && !rest && $('cam').hidden && $('crop').hidden && $('lb').hidden && $('prac').hidden; }
 function tryReload() {
