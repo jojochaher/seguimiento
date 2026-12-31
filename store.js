@@ -157,9 +157,21 @@
       return { ok: true };
     } catch (e) { return { ok: false, msg: String(e.message || e) }; }
   }
+  /* archivo nuevo en el repo privado (mensajes y audios de Estilo): sin sha, porque el nombre no se repite */
+  async function syncPut(name, blob, msg) {
+    const c = syncCfg(); if (!c || !c.token || !c.repo) throw new Error('Sin configurar');
+    const content = (await b64(blob)).split(',')[1] || '';
+    for (let i = 0; ; i++) {
+      const p = await fetch(`https://api.github.com/repos/${c.repo}/contents/${name}`, { method: 'PUT', headers: { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, body: JSON.stringify({ message: msg || name, content, branch: 'main' }) });
+      if (p.ok || p.status === 422) return; /* 422: ya estaba (reintento) */
+      if (p.status !== 409 || i >= 3) throw new Error('GitHub ' + p.status);
+      await new Promise(r => setTimeout(r, 1200 * (i + 1)));
+    }
+  }
+  const assetBlob = id => tx('assets', 'readonly', s => s.get(id)).then(r => r && r.blob);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') setTimeout(() => syncPush(), 1500); });
   setInterval(() => syncPush(), 5 * 60000);
 
   const ready = (async () => { await seedIfEmpty(); await loadAssets(); })();
-  window.claude = { use: async (name) => { await ready; return name === 'db' ? db : name === 'assets' ? assets : null; }, local: true, exportAll, importAll, syncCfg, syncSave, syncPush, syncFetch, syncWrite, syncBlobUrl };
+  window.claude = { use: async (name) => { await ready; return name === 'db' ? db : name === 'assets' ? assets : null; }, local: true, exportAll, importAll, syncCfg, syncSave, syncPush, syncFetch, syncWrite, syncBlobUrl, syncPut, assetBlob };
 })();

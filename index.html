@@ -612,6 +612,23 @@ body:not(.sec-conf) .panel.conf, body:not(.sec-comida) .panel.comida { display: 
 .xf-n { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .xf-n button { font: inherit; font-size: 1.25rem; font-weight: 700; height: 52px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
 .xf-n button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.hc { position: fixed; inset: 0; z-index: 64; background: var(--bg); display: flex; flex-direction: column; padding: calc(8px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom)); gap: 10px; }
+.hc[hidden] { display: none; }
+.hc .top { display: flex; align-items: center; gap: 10px; } .hc .top img { width: 44px; height: 56px; object-fit: cover; object-position: top; border-radius: 8px; background: #f4efe8; } .hc .top b { flex: 1; line-height: 1.25; }
+.hc-l { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 8px; }
+.hc-m { max-width: 86%; padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; align-self: flex-start; }
+.hc-m.yo { align-self: flex-end; background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.hc-m small { display: block; opacity: .7; font-size: .8rem; margin-top: 4px; } .hc-m audio { width: 220px; max-width: 100%; display: block; }
+.hc-m img { width: 100%; border-radius: 8px; margin-top: 6px; display: block; } .hc-m button { font: inherit; font-size: .85rem; text-decoration: underline; background: none; border: none; color: inherit; padding: 6px 0 0; }
+.hc-k { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .hc-k button { font: inherit; font-size: .92rem; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.hc-k button[aria-pressed="true"] { border: 2px solid var(--ink); font-weight: 700; }
+.hc-w { display: flex; gap: 8px; align-items: flex-end; } .hc-w textarea { flex: 1; min-height: 48px; max-height: 130px; font: inherit; font-size: 16px; line-height: 1.35; resize: none; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); min-width: 0; box-sizing: border-box; }
+.hc-w button { flex: none; min-width: 52px; height: 48px; border-radius: 12px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font: inherit; font-weight: 700; padding: 0 12px; }
+.hc-w #hc-mic { background: var(--surface); color: var(--ink); border-color: var(--line); } .hc-w #hc-mic svg { display: block; margin: auto; }
+.hc.rec .hc-w textarea, .hc.rec #hc-mic { display: none; } .hc-rec { display: none; flex: 1; align-items: center; gap: 10px; height: 48px; } .hc.rec .hc-rec { display: flex; } .hc-rec i { width: 12px; height: 12px; border-radius: 50%; background: #c0392b; }
+.hc-rec button { margin-left: auto; background: none !important; color: var(--ink) !important; border-color: var(--line) !important; }
+.xf-c .h { position: absolute; left: 8px; bottom: 8px; background: #1d2320; color: #fff; font-size: .78rem; padding: 3px 8px; border-radius: 999px; } .xf-c .h.nu { background: #c0392b; } .xf-c .ph { position: relative; }
+.xf-h { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: none; border-top: 1px solid var(--line); padding: 10px 0; } .xf-h img { width: 44px; height: 56px; object-fit: cover; object-position: top; border-radius: 8px; background: #f4efe8; flex: none; } .xf-h span { min-width: 0; flex: 1; } .xf-h b, .xf-h small { display: block; } .xf-h small { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .xf-h em { font-style: normal; font-size: .8rem; font-weight: 700; color: #c0392b; }
 .xf-e { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); }
 .panel.est { display: grid; gap: 14px; }
 .est textarea { width: 100%; resize: none; overflow: hidden; font: inherit; font-size: 16px; letter-spacing: 0; text-transform: none; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); line-height: 1.4; min-height: 46px; }
@@ -834,7 +851,7 @@ body:not(.sec-conf) .panel.conf, body:not(.sec-comida) .panel.comida { display: 
   </section>
   <!-- ESTILO: resumen que escribe Claude + notas, bitácora y referencias de José -->
   <section class="panel est" id="p-est-explorar" hidden>
-    <div id="est-explorar" style="display:grid;gap:14px"></div>
+    <div id="est-explorar" style="display:grid;grid-template-columns:minmax(0,1fr);gap:14px"></div>
   </section>
   <section class="panel conf" id="p-conf"><div id="conf-body" style="display:grid;gap:14px"></div></section>
   <section class="panel comida" id="p-comida"><div id="comida-body" style="display:grid;gap:14px"></div></section>
@@ -943,7 +960,16 @@ body:not(.sec-conf) .panel.conf, body:not(.sec-comida) .panel.comida { display: 
   <div class="ph" id="xf-ph"><img id="xf-img" alt=""><button type="button" id="xf-prev" style="left:6px" aria-label="Anterior">‹</button><button type="button" id="xf-next" style="right:6px" aria-label="Siguiente">›</button></div>
   <div><h3 id="xf-t"></h3><small id="xf-s"></small></div>
   <div><div class="xf-n" id="xf-n"></div><div class="xf-e"><span>no la usaría</span><span>me encanta</span></div></div>
-  <input id="xf-pq" placeholder="Por qué, en una línea (si querés)" autocomplete="off">
+  <div class="row" style="flex-wrap:nowrap"><input id="xf-pq" placeholder="Por qué (si querés)" autocomplete="off" style="flex:1;min-width:0;font-size:16px;margin:0"><button class="btn small" type="button" id="xf-hc" style="flex:none;min-height:44px">Hablar</button></div>
+</div>
+<!-- ESTILO: hilo con Claude por prenda, por tanda o general; texto o audio -->
+<div class="hc" id="hc" hidden>
+  <div class="top"><img id="hc-img" alt=""><b id="hc-t"></b><button class="toggle" type="button" id="hc-close">Cerrar</button></div>
+  <div class="hc-l" id="hc-l"></div>
+  <div class="hc-k" id="hc-k"><button type="button" data-k="chat">Comentar</button><button type="button" data-k="imagen">Pedir otra versión</button></div>
+  <div class="hc-w"><textarea id="hc-x" rows="1"></textarea><div class="hc-rec"><i></i><span id="hc-s">0:00</span><button type="button" id="hc-no">Borrar</button></div>
+    <button type="button" id="hc-mic" aria-label="Grabar un audio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" id="hc-go">Enviar</button></div>
+  <span class="status" id="hc-st" role="status"></span>
 </div>
 
 <!-- MODO SESIÓN -->
@@ -2373,7 +2399,7 @@ async function pushEnable() {
   } catch (e) { setStatus('push-status', 'No se pudo: ' + (e.message || e), 'err'); }
 }
 $('push-btn').addEventListener('click', async () => { const st = await pushState(); if (st === 'on') { setStatus('push-status', 'Ya están activas'); return; } pushEnable(); });
-if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', ev => { if (ev.data && ev.data.tipo === 'devolucion') { loadRespuestas(); } });
+if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', ev => { if (ev.data && ev.data.tipo === 'devolucion') { loadRespuestas(); if (S.sec === 'estilo') loadEstChat(); } });
 
 /* ---------- modo sesión (pantalla completa, cards) ---------- */
 function fsSteps() {
@@ -3783,7 +3809,7 @@ function showEst(t) {
   EST_TABS.forEach(p => { $('p-est-' + p).hidden = p !== t; });
   window.scrollTo({ top: 0 });
   try { localStorage.setItem('seg-esttab', t); } catch (e) {}
-  if (t === 'resumen') { renderEstResumen(); loadEstClaude(); } else if (t === 'explorar') { renderExplorar(); loadEstClaude(); } else if (t === 'bitacora') renderBit(); else renderRefs();
+  if (t === 'resumen') { renderEstResumen(); loadEstClaude(); } else if (t === 'explorar') { renderExplorar(); loadEstClaude(); loadEstChat(); } else if (t === 'bitacora') renderBit(); else renderRefs();
 }
 document.querySelectorAll('.homecard').forEach(b => b.addEventListener('click', () => showSec(b.dataset.sec)));
 $('back-home').addEventListener('click', () => showSec('home'));
@@ -3805,7 +3831,7 @@ async function loadEstClaude(force) {
     if (changed) { fillAreaSelects(); renderEstResumen(); if (S.estTab === 'bitacora') renderBit(); if (S.estTab === 'refs') renderRefs(); if (S.estTab === 'explorar' && $('xf').hidden) renderExplorar(); }
   } catch (e) { console.warn('estilo', e); }
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.sec === 'estilo') loadEstClaude(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.sec === 'estilo') { loadEstClaude(); loadEstChat(); } });
 
 /* mis notas por área: se guardan solas al dejar de escribir */
 const notaTimers = {};
@@ -4232,26 +4258,28 @@ function renderExpFotos(box, tandas, reac, card) {
   XF.reac = reac;
   const ft = tandas.filter(t => t.fotos), old = tandas.filter(t => !t.fotos), all = ft.flatMap(t => t.items);
   if (!XF.tab) { try { XF.tab = sessionStorage.getItem('seg-xf'); } catch (e) {} }
-  if (XF.tab !== 'rank' && XF.tab !== 'ideas' && !ft.some(t => t.id === XF.tab)) XF.tab = ft[0].id;
+  if (!['rank', 'ideas', 'hilos'].includes(XF.tab) && !ft.some(t => t.id === XF.tab)) XF.tab = ft[0].id;
   const chip = (id, n) => `<button type="button" data-xt="${esc(id)}" aria-pressed="${XF.tab === id}">${esc(n)}</button>`;
   const falta = l => l.filter(it => !xfN(it.id)).length;
-  const cel = (it, pos) => `<button type="button" class="xf-c" data-xi="${esc(it.id)}"><span class="ph"><img data-src="${esc(it.img || '')}" alt=""></span>${pos ? `<span class="p">${pos}º</span>` : ''}${xfN(it.id) ? `<span class="n">${xfN(it.id)}</span>` : ''}<b>${esc(it.titulo)}</b></button>`;
+  const cel = (it, pos) => `<button type="button" class="xf-c" data-xi="${esc(it.id)}"><span class="ph"><img data-src="${esc(it.img || '')}" alt="">${hcBadge(it.id)}</span>${pos ? `<span class="p">${pos}º</span>` : ''}${xfN(it.id) ? `<span class="n">${xfN(it.id)}</span>` : ''}<b>${esc(it.titulo)}</b></button>`;
   let cuerpo = '', list = [];
   if (XF.tab === 'ideas') cuerpo = old.map(t => `<div class="box"><h2>${esc(t.titulo || 'Tanda')}</h2><div class="tanda">${t.items.map(card).join('')}</div></div>`).join('');
+  else if (XF.tab === 'hilos') cuerpo = hcLista(tandas);
   else if (XF.tab === 'rank') {
     list = all.filter(it => xfN(it.id)).sort((a, b) => xfN(b.id) - xfN(a.id));
     cuerpo = `<div class="box"><h2>Ranking</h2><p class="hint">${list.length ? `De la que más te gusta a la que menos. Puntuaste ${list.length} de ${all.length}.` : 'Todavía no puntuaste ninguna. Entrá a una tanda y tocá una foto.'}</p><div class="xf-g">${list.map(it => cel(it, 1 + list.filter(x => xfN(x.id) > xfN(it.id)).length)).join('')}</div></div>`;
   } else {
     const t = ft.find(x => x.id === XF.tab), f = falta(t.items); list = t.items;
-    cuerpo = `<div class="box"><h2>${esc(t.titulo)}</h2>${t.nota ? `<p class="hint">${esc(t.nota)}</p>` : ''}<div class="row"><button class="btn small" type="button" id="xf-go">${f === t.items.length ? 'Puntuar' : f ? `Seguir: faltan ${f}` : 'Repasar'}</button><span class="hint">${t.items.length - f} / ${t.items.length}</span></div><div class="xf-g">${t.items.map(it => cel(it)).join('')}</div></div>`;
+    cuerpo = `<div class="box"><h2>${esc(t.titulo)}</h2>${t.nota ? `<p class="hint">${esc(t.nota)}</p>` : ''}<div class="row"><button class="btn small" type="button" id="xf-go">${f === t.items.length ? 'Puntuar' : f ? `Seguir: faltan ${f}` : 'Repasar'}</button><span class="hint">${t.items.length - f} / ${t.items.length}</span></div><div class="row" style="margin-top:8px"><button class="btn ghost small" type="button" data-hc="tanda:${esc(t.id)}">Pedir más de estas${hcNew('tanda:' + t.id) ? ' ·  respuesta nueva' : ''}</button></div><div class="xf-g">${t.items.map(it => cel(it)).join('')}</div></div>`;
   }
   const sx = box.querySelector('.xf-chips') ? box.querySelector('.xf-chips').scrollLeft : 0;
-  box.innerHTML = `<div class="xf-chips">${ft.map(t => chip(t.id, (t.corto || t.titulo) + (falta(t.items) ? '' : ' ✓'))).join('')}${chip('rank', 'Ranking')}${old.length ? chip('ideas', 'Ideas') : ''}</div>${cuerpo}`;
+  box.innerHTML = `<div class="xf-chips">${ft.map(t => chip(t.id, (t.corto || t.titulo) + (falta(t.items) ? '' : ' ✓'))).join('')}${chip('rank', 'Ranking')}${chip('hilos', 'Hilos' + (hcNewN() ? ` (${hcNewN()})` : ''))}${old.length ? chip('ideas', 'Ideas') : ''}</div>${cuerpo}`;
   box.querySelector('.xf-chips').scrollLeft = sx;
   box.querySelectorAll('[data-xt]').forEach(b => b.addEventListener('click', () => { XF.tab = b.dataset.xt; try { sessionStorage.setItem('seg-xf', XF.tab); } catch (e) {} renderExplorar(); }));
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); xfSrc(e.target, e.target.dataset.src); } }), { rootMargin: '400px' }) : null;
   box.querySelectorAll('img[data-src]').forEach(im => io ? io.observe(im) : xfSrc(im, im.dataset.src));
   box.querySelectorAll('[data-xi]').forEach(b => b.addEventListener('click', () => xfOpen(list, list.findIndex(it => it.id === b.dataset.xi), false)));
+  box.querySelectorAll('[data-hc]').forEach(b => b.addEventListener('click', () => hcOpen(b.dataset.hc)));
   const go = $('xf-go'); if (go) go.addEventListener('click', () => xfOpen(list, Math.max(0, list.findIndex(it => !xfN(it.id))), true));
   wireTanda(box, reac);
 }
@@ -4263,10 +4291,12 @@ function xfRender() {
   $('xf-pos').textContent = `${XF.i + 1} / ${XF.list.length}`; $('xf-t').textContent = it.titulo; $('xf-s').textContent = it.porque || '';
   $('xf-n').innerHTML = [1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-pressed="${xfN(it.id) === n}">${n}</button>`).join('');
   $('xf-pq').value = (XF.reac[it.id] || {}).porque || '';
+  $('xf-hc').textContent = hcNew(it.id) ? 'Respuesta' : hcMsgs(it.id).length ? 'Hilo' : 'Hablar';
   $('xf-prev').hidden = XF.i === 0; $('xf-next').hidden = XF.i === XF.list.length - 1;
 }
 function xfGo(d) { const j = XF.i + d; if (j < 0 || j >= XF.list.length) return; xfPq(); XF.i = j; xfRender(); }
 function xfClose() { clearTimeout(XF.t); xfPq(); $('xf').hidden = true; document.body.classList.remove('locked'); $('xf-img').removeAttribute('src'); if (document.activeElement) document.activeElement.blur(); renderExplorar(); }
+$('xf-hc').addEventListener('click', () => { const it = XF.list[XF.i]; clearTimeout(XF.t); if (it) { xfPq(); hcOpen(it.id); } });
 $('xf-close').addEventListener('click', xfClose);
 $('xf-prev').addEventListener('click', () => xfGo(-1)); $('xf-next').addEventListener('click', () => xfGo(1));
 $('xf-n').addEventListener('click', e => {
@@ -4278,6 +4308,86 @@ $('xf-n').addEventListener('click', e => {
 $('xf-pq').addEventListener('blur', xfPq);
 $('xf-pq').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 (() => { let x0 = null; const el = $('xf-ph'); el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true }); el.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) xfGo(dx < 0 ? 1 : -1); }); })();
+
+/* Hilos de Estilo (desde 31/12): item = id de la prenda, 'tanda:<id>' o 'general'. Lo de José va a est_chat {item, texto, audio, dur, asset, pedido 'chat'|'imagen', env}
+   y a est-buzon/<id>.json (+ .m4a/.webm) del repo privado, que dispara .github/workflows/estilo.yml. Las respuestas vuelven en estilo-chat.json {items: [{fecha, item, para, texto, imgs}], audios: {id: transcripción}}. */
+const HC = { item: null, k: 'chat', rec: null, resp: { items: [], audios: {} }, t: null, cargando: false, borr: {} };
+try { HC.seen = JSON.parse(localStorage.getItem('seg-hc-seen') || '{}'); } catch (e) { HC.seen = {}; }
+const hcMios = item => (S.estChat || []).filter(m => m.item === item), hcResp = item => (HC.resp.items || []).filter(r => r.item === item);
+function hcMsgs(item) { return [...hcMios(item).map(m => Object.assign({ yo: true, f: m.id }, m)), ...hcResp(item).map(r => Object.assign({ f: r.fecha }, r))].sort((a, b) => a.f.localeCompare(b.f)); }
+function hcNew(item) { const r = hcResp(item); return r.some(x => x.fecha > (HC.seen[item] || '')); }
+function hcItems() { return [...new Set([...(S.estChat || []).map(m => m.item), ...(HC.resp.items || []).map(r => r.item)])]; }
+function hcNewN() { return hcItems().filter(hcNew).length; }
+function hcEspera() { const ok = new Set((HC.resp.items || []).flatMap(r => r.para || [])); return (S.estChat || []).filter(m => !ok.has(m.id) && m.env && Date.now() - Date.parse(m.id) < 30 * 60000); }
+function hcBadge(id) { const n = hcMsgs(id).length; return n ? `<span class="h${hcNew(id) ? ' nu' : ''}">${hcNew(id) ? 'Respuesta' : 'Hilo · ' + n}</span>` : ''; }
+function hcInfo(item) { const ts = ((S.estClaude || {}).tandas || []); if (item === 'general') return { t: 'Estilo en general' }; if (item.startsWith('tanda:')) { const t = ts.find(x => x.id === item.slice(6)); return { t: 'Más de: ' + (t ? t.corto || t.titulo : 'tanda'), tanda: t }; } for (const t of ts) { const i = (t.items || []).find(x => x.id === item); if (i) return { t: i.titulo, img: i.img, it: i, tanda: t }; } return { t: 'Prenda' }; }
+function hcLista() {
+  const l = hcItems().map(i => ({ i, m: hcMsgs(i) })).filter(x => x.m.length).sort((a, b) => b.m[b.m.length - 1].f.localeCompare(a.m[a.m.length - 1].f));
+  return `<div class="box"><h2>Hilos</h2><p class="hint">Lo que hablás con Claude de cada prenda queda separado acá.</p><div class="row"><button class="btn small" type="button" data-hc="general">Hablar de estilo en general</button></div>${l.map(({ i, m }) => { const u = m[m.length - 1], f = hcInfo(i); return `<button type="button" class="xf-h" data-hc="${esc(i)}">${f.img ? `<img data-src="${esc(f.img)}" alt="">` : ''}<span><b>${esc(f.t)}</b><small>${u.yo ? 'Vos: ' : ''}${esc(u.texto || HC.resp.audios[u.id] || 'Audio')}</small></span>${hcNew(i) ? '<em>Nueva</em>' : ''}</button>`; }).join('')}</div>`;
+}
+async function loadEstChat() {
+  if (HC.cargando || !(window.claude && window.claude.syncFetch)) return; HC.cargando = true;
+  try { const r = await window.claude.syncFetch('estilo-chat.json'); if (r && JSON.stringify(r) !== JSON.stringify(HC.resp)) { HC.resp = { items: r.items || [], audios: r.audios || {} }; const nuevas = (r.items || []).some(x => (x.imgs || []).length); if (nuevas) loadEstClaude(true); hcPinta(); } } catch (e) { console.warn('estilo-chat', e); } finally { HC.cargando = false; }
+  clearTimeout(HC.t); if (S.sec === 'estilo' && document.visibilityState === 'visible' && hcEspera().length) HC.t = setTimeout(loadEstChat, 15000);
+}
+function hcPinta() { if (!$('hc').hidden) hcRender(); else if (!$('xf').hidden) { const it = XF.list[XF.i]; if (it) $('xf-hc').textContent = hcNew(it.id) ? 'Respuesta' : hcMsgs(it.id).length ? 'Hilo' : 'Hablar'; } else if (S.estTab === 'explorar') renderExplorar(); }
+function hcOpen(item) {
+  HC.item = item; HC.k = item.startsWith('tanda:') ? 'imagen' : 'chat'; const f = hcInfo(item);
+  $('hc-t').textContent = f.t; $('hc-img').hidden = !f.img; if (f.img) { $('hc-img').removeAttribute('src'); xfSrc($('hc-img'), f.img); }
+  $('hc-x').value = HC.borr[item] || ''; $('hc').hidden = false; document.body.classList.add('locked'); setStatus('hc-st', ''); hcRender(); loadEstChat();
+}
+function hcRender() {
+  const item = HC.item, l = hcMsgs(item), ok = new Set((HC.resp.items || []).flatMap(r => r.para || [])), tanda = item.startsWith('tanda:');
+  $('hc-l').innerHTML = (l.length ? '' : `<p class="hint">${tanda ? 'Contá qué te gustaría ver: más de algo que te gustó, otro color, algo que falte. Sale una tanda nueva de fotos.' : 'Decí qué te gusta, qué cambiarías o qué dudás. Podés escribir o mandar un audio.'}</p>`) + l.map(m => m.yo
+    ? `<div class="hc-m yo">${m.asset && blobUrl(m.asset) ? `<audio controls preload="metadata" src="${esc(blobUrl(m.asset))}"></audio>` : ''}${esc(m.texto || HC.resp.audios[m.id] || (m.audio && !m.asset ? 'Audio' : ''))}<small>${m.pedido === 'imagen' ? 'Pedido de fotos · ' : ''}${!m.env ? 'No se mandó' : ok.has(m.id) ? 'Leído' : m.audio ? 'Enviado, se está escuchando' : 'Enviado'}</small>${!m.env ? `<button type="button" data-re="${esc(m.id)}">Reintentar</button>` : ''}</div>`
+    : `<div class="hc-m">${esc(m.texto)}${(m.imgs || []).map(i => `<img data-src="${esc(i)}" alt="">`).join('')}</div>`).join('') + (hcEspera().some(m => m.item === item) ? '<p class="hint">Claude contesta en unos 2 o 3 minutos. Podés seguir puntuando: te avisa.</p>' : '');
+  $('hc-l').querySelectorAll('img[data-src]').forEach(i => xfSrc(i, i.dataset.src));
+  $('hc-l').querySelectorAll('[data-re]').forEach(b => b.addEventListener('click', () => { const m = (S.estChat || []).find(x => x.id === b.dataset.re); if (m) hcManda(m); }));
+  $('hc-k').hidden = tanda; $('hc-k').style.display = tanda ? 'none' : '';
+  $('hc-k').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.k === HC.k)); if (b.dataset.k === 'imagen') b.textContent = item === 'general' ? 'Pedir fotos nuevas' : 'Pedir otra versión'; });
+  $('hc-x').placeholder = HC.k === 'imagen' ? (tanda ? '¿Qué querés ver?' : '¿Qué le cambiarías?') : 'Escribí o grabá';
+  $('hc-l').scrollTop = 1e6;
+  const u = hcResp(item).map(r => r.fecha).sort().pop(); if (u && u > (HC.seen[item] || '')) { HC.seen[item] = u; try { localStorage.setItem('seg-hc-seen', JSON.stringify(HC.seen)); } catch (e) {} }
+}
+async function hcGuarda(m) { const b = Object.assign({}, m); delete b.id; S.estChat = [...(S.estChat || []).filter(x => x.id !== m.id), m]; await S.db.collection('est_chat').doc(m.id).set(b); }
+async function hcManda(m) {
+  setStatus('hc-st', 'Enviando…');
+  try {
+    const f = hcInfo(m.item), r = (S.estTanda || []).find(x => x.id === m.item) || {}, base = 'est-buzon/' + m.id.replace(/[:.]/g, '-');
+    let audio = null;
+    if (m.asset) { const b = await window.claude.assetBlob(m.asset); if (!b) throw new Error('Se perdió el audio'); audio = base + (/webm|ogg/.test(b.type) ? '.webm' : '.m4a'); await window.claude.syncPut(audio, b, 'estilo: audio'); }
+    await window.claude.syncPut(base + '.json', new Blob([JSON.stringify({ id: m.id, item: m.item, pedido: m.pedido, texto: m.texto || '', audio, titulo: f.t, img: f.img || null, puntaje: r.n || null, porque: r.porque || '', puntajes: (S.estTanda || []).filter(x => x.n).map(x => ({ id: x.id, n: x.n, porque: x.porque || '' })) })], { type: 'application/json' }), 'estilo: mensaje');
+    await hcGuarda(Object.assign({}, m, { env: true })); setStatus('hc-st', '');
+    clearTimeout(HC.t); HC.t = setTimeout(loadEstChat, 45000);
+  } catch (e) { console.warn('est-buzon', e); await hcGuarda(Object.assign({}, m, { env: false })).catch(() => {}); setStatus('hc-st', navigator.onLine === false ? 'Sin conexión. Quedó guardado, reintentá después.' : 'No se pudo mandar (' + (e.message || e) + '). Quedó guardado.', 'err'); }
+  if (!$('hc').hidden) hcRender();
+}
+async function hcEnvia(extra) {
+  if (!S.db) return; const texto = $('hc-x').value.trim(); if (!texto && !extra) { $('hc-x').focus(); return; }
+  const m = Object.assign({ id: new Date().toISOString(), item: HC.item, pedido: HC.k, texto, env: false }, extra || {});
+  $('hc-x').value = ''; HC.borr[HC.item] = ''; $('hc-x').style.height = ''; await hcGuarda(m); hcRender(); hcManda(m);
+}
+async function hcGraba() {
+  setStatus('hc-st', '');
+  if (!navigator.mediaDevices || !window.MediaRecorder) { setStatus('hc-st', 'Este teléfono no deja grabar acá. Usá el micrófono del teclado.', 'err'); return; }
+  let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { setStatus('hc-st', 'Falta el permiso del micrófono. Mientras tanto podés dictar con el teclado.', 'err'); return; }
+  const tipo = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+  const mr = new MediaRecorder(st, Object.assign({ audioBitsPerSecond: 48000 }, tipo ? { mimeType: tipo } : {})), ch = [], t0 = Date.now();
+  mr.ondataavailable = e => { if (e.data && e.data.size) ch.push(e.data); };
+  const R = HC.rec = { mr, st, ok: false, item: HC.item, iv: setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('hc-s').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (s >= 300) hcFin(true); }, 250) };
+  mr.onstop = async () => {
+    clearInterval(R.iv); st.getTracks().forEach(t => t.stop()); $('hc').classList.remove('rec'); HC.rec = null; if (!R.ok) return;
+    const b = new Blob(ch, { type: (mr.mimeType || tipo || 'audio/mp4').split(';')[0] }); if (b.size < 800) { setStatus('hc-st', 'El audio salió vacío. Probá de nuevo.', 'err'); return; }
+    assetsApi = assetsApi || await window.claude.use('assets'); const a = await assetsApi.upload(b); hcEnvia({ audio: true, asset: a.id, dur: Math.round((Date.now() - t0) / 1000) });
+  };
+  $('hc-s').textContent = '0:00'; $('hc').classList.add('rec'); mr.start(1000);
+}
+function hcFin(ok) { const R = HC.rec; if (!R) return; R.ok = ok; if (R.mr.state !== 'inactive') R.mr.stop(); }
+$('hc-mic').addEventListener('click', hcGraba); $('hc-no').addEventListener('click', () => hcFin(false));
+$('hc-go').addEventListener('click', () => HC.rec ? hcFin(true) : hcEnvia());
+$('hc-x').addEventListener('input', e => { HC.borr[HC.item] = e.target.value; e.target.style.height = 'auto'; e.target.style.height = Math.min(130, e.target.scrollHeight + 2) + 'px'; });
+$('hc-k').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { HC.k = b.dataset.k; hcRender(); } });
+$('hc-close').addEventListener('click', () => { if (HC.rec) hcFin(false); $('hc').hidden = true; if (document.activeElement) document.activeElement.blur(); if ($('xf').hidden) { document.body.classList.remove('locked'); renderExplorar(); } else hcPinta(); });
 
 let startTab = 'entreno';
 const h = (location.hash || '').slice(1);
@@ -4328,15 +4438,16 @@ try { const et = localStorage.getItem('seg-esttab'); if (et && EST_TABS.includes
   snap('cm_reg', 'cmReg', () => { renderCmHome(); if (S.focus && !formBusy()) fsStrip(); });
   snap('conf_log', 'confLog', () => { if (S.sec === 'confianza') renderConf(); });
   snap('conf_retos', 'confRetos', () => { if (S.sec === 'confianza') renderConf(); });
-  snap('est_tanda', 'estTanda', () => { if (S.estTab === 'explorar' && $('xf').hidden) renderExplorar(); });
+  snap('est_chat', 'estChat', () => { if (S.estTab === 'explorar' && $('xf').hidden && $('hc').hidden) renderExplorar(); });
+  snap('est_tanda', 'estTanda', () => { if (S.estTab === 'explorar' && $('xf').hidden && $('hc').hidden) renderExplorar(); });
   loadRespuestas();
 })();
 
 
 /* actualización automática: si hay versión nueva, recarga en un momento seguro (sin escribir, sin descanso, sin cámara) */
-const APP_VERSION = '2026.12.31-1254';
+const APP_VERSION = '2026.12.31-1300';
 let updateTo = null;
-function safeToReload() { return !formBusy() && !estDirty() && !activeTimer && !otherDirty() && !rest && $('cam').hidden && $('crop').hidden && $('lb').hidden && $('xf').hidden && $('prac').hidden; }
+function safeToReload() { return !formBusy() && !estDirty() && !activeTimer && !otherDirty() && !rest && $('cam').hidden && $('crop').hidden && $('lb').hidden && $('xf').hidden && $('hc').hidden && $('prac').hidden; }
 function tryReload() {
   if (!updateTo) return;
   if (!safeToReload()) { setTimeout(tryReload, 3000); return; }
@@ -4427,6 +4538,7 @@ if (window.claude && window.claude.local) {
   });
   $('sync-off').addEventListener('click', () => { try { localStorage.removeItem('seg-sync'); } catch (e) {} syncShow(); });
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (new URLSearchParams(location.search).get('estilo')) { S.estTab = 'explorar'; XF.tab = 'hilos'; showSec('estilo'); history.replaceState(null, '', location.pathname); }
   if (new URLSearchParams(location.search).get('claude')) { showTab('claude'); history.replaceState(null, '', location.pathname); }
 } else { const r = $('respaldo'); if (r) r.hidden = true; }
 </script>
